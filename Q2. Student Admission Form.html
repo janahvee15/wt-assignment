@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Admission Form | Digitization Portal</title>
+  <style>
+    /* CSS3 Variables & Reset */
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --secondary: #0284c7;
+      --bg-color: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-color: #334155;
+      --border-color: #cbd5e1;
+      --focus-ring: #93c5fd;
+    }
+
+    * {
+      box-sizing: border-box; /* CSS Box Model */
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      padding: 20px 10px;
+    }
+
+    /* Container Box Model Styling */
+    .container {
+      max-width: 900px;
+      margin: 0 auto; /* Box Model Margin */
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    /* Header & Media Integration */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 30px 20px; /* Box Model Padding */
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+
+    .media-banner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background-color: #e2e8f0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .media-card {
+      text-align: center;
+      flex: 1 1 280px;
+      max-width: 380px;
+    }
+
+    .media-card h4 {
+      margin-bottom: 8px;
+      color: var(--primary);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    img, video, audio {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Form Layout & Fieldsets */
+    form {
+      padding: 30px 25px; /* Box Model Padding */
+    }
+
+    fieldset {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 20px; /* Box Model Padding */
+      margin-bottom: 25px; /* Box Model Margin */
+      background-color: #fafafa;
+    }
+
+    legend {
+      font-weight: bold;
+      color: var(--primary);
+      padding: 0 10px;
+      font-size: 1.1rem;
+    }
+
+    /* Responsive Grid for Form Fields */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Span full width for specific elements */
+    .full-width {
+      grid-column: span 2;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    /* CSS3 Input Styling & Pseudo-classes */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    input[type="url"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px; /* Box Model Padding */
+      border: 1px solid var(--border-color); /* Box Model Border */
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      background-color: #ffffff;
+    }
+
+    /* CSS3 Selectors: Focus & Validation states */
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    input:required {
+      border-left: 3px solid #ef4444;
+    }
+
+    input:valid {
+      border-left: 3px solid #10b981;
+    }
+
+    /* Custom controls styling */
+    .radio-group, .checkbox-group {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      padding-top: 8px;
+    }
+
+    .radio-group label, .checkbox-group label {
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    /* Action Buttons */
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button[type="submit"] {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    button[type="submit"]:hover {
+      background-color: var(--primary-hover);
+    }
+
+    button[type="reset"] {
+      background-color: #e2e8f0;
+      color: var(--text-color);
+    }
+
+    button[type="reset"]:hover {
+      background-color: #cbd5e1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #f8fafc;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* CSS3 Media Queries for Responsiveness */
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr; /* Collapse grid to single column */
+      }
+      
+      .full-width {
+        grid-column: span 1;
+      }
+
+      .media-banner {
+        flex-direction: column;
+      }
+
+      .btn-group {
+        flex-direction: column-reverse;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header Section -->
+    <header>
+      <h1>Online Student Admission Portal</h1>
+      <p>Fill out the application form below to register for the upcoming academic year.</p>
+    </header>
+
+    <!-- Media Elements Section -->
+    <section class="media-banner">
+      <div class="media-card">
+        <h4>Campus Virtual Tour</h4>
+        <video controls poster="https://via.placeholder.com/320x180.png?text=Campus+Tour">
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      
+      <div class="media-card">
+        <h4>Dean's Welcome Message</h4>
+        <audio controls>
+          <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+        <p style="font-size: 0.75rem; color: #64748b; margin-top: 8px;">Listen to the opening address</p>
+      </div>
+    </section>
+
+    <!-- Admission Form -->
+    <form action="#" method="POST" enctype="multipart/form-data">
+      
+      <!-- Fieldset 1: Personal Information -->
+      <fieldset>
+        <legend>1. Personal Details</legend>
+        <div class="form-grid">
+          
+          <div class="form-group">
+            <label for="fullname">Full Name *</label>
+            <input type="text" id="fullname" name="fullname" placeholder="e.g., Jane Doe" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dob">Date of Birth *</label>
+            <input type="date" id="dob" name="dob" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="jane.doe@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" pattern="[0-9\+\-\s\(\)]+" required>
+          </div>
+
+          <div class="form-group">
+            <label>Gender *</label>
+            <div class="radio-group">
+              <label><input type="radio" name="gender" value="male" required> Male</label>
+              <label><input type="radio" name="gender" value="female"> Female</label>
+              <label><input type="radio" name="gender" value="other"> Other</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="photo">Upload Passport Photo *</label>
+            <input type="file" id="photo" name="photo" accept="image/*" required>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <!-- Fieldset 2: Academic & Program Choice -->
+      <fieldset>
+        <legend>2. Program Selection & Academics</legend>
+        <div class="form-grid">
+          
+          <div class="form-group">
+            <label for="degree">Degree Program *</label>
+            <select id="degree" name="degree" required>
+              <option value="" disabled selected>-- Select Program --</option>
+              <option value="cs">B.S. Computer Science</option>
+              <option value="ee">B.S. Electrical Engineering</option>
+              <option value="ba">B.A. Business Administration</option>
+              <option value="med">Pre-Medical Studies</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="gpa">High School GPA (0.0 - 4.0) *</label>
+            <input type="number" id="gpa" name="gpa" min="0.0" max="4.0" step="0.01" placeholder="3.80" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="portfolio">Portfolio / LinkedIn URL</label>
+            <input type="url" id="portfolio" name="portfolio" placeholder="https://linkedin.com/in/username">
+          </div>
+
+          <div class="form-group full-width">
+            <label for="sop">Statement of Purpose</label>
+            <textarea id="sop" name="sop" rows="4" placeholder="Briefly state why you want to join this program..."></textarea>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <!-- Fieldset 3: Declarations & Additional Details -->
+      <fieldset>
+        <legend>3. Declaration & Extra Services</legend>
+        <div class="form-grid">
+          
+          <div class="form-group full-width">
+            <label>Required Campus Services:</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" name="services" value="hostel"> Hostel Accommodation</label>
+              <label><input type="checkbox" name="services" value="transport"> Campus Bus Transport</label>
+              <label><input type="checkbox" name="services" value="sports"> Sports Complex Pass</label>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <div class="checkbox-group">
+              <label><input type="checkbox" id="terms" name="terms" required> I hereby declare that all provided details are true to the best of my knowledge. *</label>
+            </div>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <!-- Form Submission Controls -->
+      <div class="btn-group">
+        <button type="reset">Reset Form</button>
+        <button type="submit">Submit Application</button>
+      </div>
+
+    </form>
+
+    <footer>
+      &copy; College Digital Admissions Office. All rights reserved.
+    </footer>
+  </div>
+
+</body>
+</html>

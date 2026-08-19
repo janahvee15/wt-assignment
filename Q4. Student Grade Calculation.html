@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Student Grade Calculator</title>
+  <style>
+    /* --- CSS3 VARIABLES & RESET --- */
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --secondary: #0284c7;
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #334155;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 30px 15px;
+    }
+
+    /* --- LAYOUT & CONTAINER (BOX MODEL) --- */
+    .calculator-card {
+      max-width: 650px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 5px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    form {
+      padding: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    /* --- INPUT TYPES & STYLING --- */
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    /* --- BUTTONS --- */
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button[type="submit"] {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    button[type="submit"]:hover {
+      background-color: var(--primary-hover);
+    }
+
+    button[type="reset"] {
+      background-color: #e2e8f0;
+      color: var(--text);
+    }
+
+    button[type="reset"]:hover {
+      background-color: #cbd5e1;
+    }
+
+    /* --- RESULT DISPLAY SECTION --- */
+    .result-box {
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 8px;
+      background-color: #f1f5f9;
+      border: 1px solid var(--border);
+      display: none; /* Hidden by default until calculated */
+    }
+
+    .result-box.active {
+      display: block;
+    }
+
+    .result-header {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      color: white;
+      font-size: 0.85rem;
+    }
+
+    .badge-pass { background-color: var(--success); }
+    .badge-fail { background-color: var(--danger); }
+
+    /* --- RESPONSIVE MEDIA QUERY --- */
+    @media (max-width: 600px) {
+      .input-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator-card">
+    <header>
+      <h1>Student Grade Calculator</h1>
+      <p>Automated Evaluation System</p>
+    </header>
+
+    <form id="gradeForm">
+      <!-- Student Information -->
+      <div class="form-group">
+        <label for="studentName">Student Full Name</label>
+        <input type="text" id="studentName" placeholder="e.g., Alex Johnson" required>
+      </div>
+
+      <!-- Subject Marks (Five Inputs) -->
+      <label>Enter Subject Marks (0 - 100):</label>
+      <div class="input-grid">
+        <div class="form-group">
+          <input type="number" class="subject-mark" placeholder="Subject 1" min="0" max="100" required>
+        </div>
+        <div class="form-group">
+          <input type="number" class="subject-mark" placeholder="Subject 2" min="0" max="100" required>
+        </div>
+        <div class="form-group">
+          <input type="number" class="subject-mark" placeholder="Subject 3" min="0" max="100" required>
+        </div>
+        <div class="form-group">
+          <input type="number" class="subject-mark" placeholder="Subject 4" min="0" max="100" required>
+        </div>
+        <div class="form-group full-width">
+          <input type="number" class="subject-mark" placeholder="Subject 5" min="0" max="100" required>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="btn-group">
+        <button type="reset" id="resetBtn">Reset</button>
+        <button type="submit">Calculate Grade</button>
+      </div>
+
+      <!-- Result Card Output -->
+      <div id="resultBox" class="result-box">
+        <div class="result-header" id="resName">Student Performance Report</div>
+        <div class="result-row">
+          <span>Total Marks Obtained:</span>
+          <strong id="resTotal">0 / 500</strong>
+        </div>
+        <div class="result-row">
+          <span>Average Percentage:</span>
+          <strong id="resAverage">0.00%</strong>
+        </div>
+        <div class="result-row">
+          <span>Pass/Fail Status:</span>
+          <span id="resStatus" class="badge">STATUS</span>
+        </div>
+        <div class="result-row">
+          <span>Final Assigned Grade:</span>
+          <strong id="resGrade">-</strong>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- --- JAVASCRIPT LOGIC --- -->
+  <script>
+    // 1. USER-DEFINED FUNCTION: Calculate Performance Logic
+    function evaluateMarks(studentName, marksArray) {
+      // --- VARIABLES, DATA TYPES & LITERALS ---
+      const PASSING_MARKS = 40; // Number literal
+      const TOTAL_SUBJECTS = 5;
+      let totalMarks = 0; // Primitive Number
+      let averageMarks = 0.0;
+      let grade = "";     // String
+      let isPassed = true; // Boolean
+
+      // --- STATEMENTS (ITERATION & SELECTION) & OPERATORS ---
+      for (let i = 0; i < marksArray.length; i++) {
+        // Arithmetic Assignment Operator (+=)
+        totalMarks += marksArray[i];
+
+        // Comparison (<) & Logical checks
+        if (marksArray[i] < PASSING_MARKS) {
+          isPassed = false; // Failed if any single subject mark is < 40
+        }
+      }
+
+      // Arithmetic Division Operator (/)
+      averageMarks = totalMarks / TOTAL_SUBJECTS;
+
+      // --- STATEMENTS (SELECTION LADDER IF-ELSE) & LOGICAL OPERATORS (&&) ---
+      if (!isPassed) {
+        grade = "F (Failed Subject)";
+      } else if (averageMarks >= 90 && averageMarks <= 100) {
+        grade = "A+ (Outstanding)";
+      } else if (averageMarks >= 80) {
+        grade = "A (Excellent)";
+      } else if (averageMarks >= 70) {
+        grade = "B (Very Good)";
+      } else if (averageMarks >= 60) {
+        grade = "C (Good)";
+      } else if (averageMarks >= 50) {
+        grade = "D (Satisfactory)";
+      } else {
+        grade = "E (Marginal Pass)";
+      }
+
+      // Return calculated values in an object literal
+      return {
+        name: studentName,
+        total: totalMarks,
+        average: averageMarks.toFixed(2),
+        status: isPassed ? "PASSED" : "FAILED",
+        assignedGrade: grade
+      };
+    }
+
+    // 2. DOM EVENT HANDLING & INTERACTIVE UI LOGIC
+    document.getElementById('gradeForm').addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevent default page refresh on submit
+
+      // Fetch student name
+      const nameInput = document.getElementById('studentName').value;
+
+      // Extract numeric values from the 5 subject input fields
+      const markInputs = document.querySelectorAll('.subject-mark');
+      const marks = [];
+
+      markInputs.forEach(input => {
+        marks.push(Number(input.value));
+      });
+
+      // Execute calculation function
+      const result = evaluateMarks(nameInput, marks);
+
+      // Render output to the UI
+      document.getElementById('resName').textContent = `Report Card: ${result.name}`;
+      document.getElementById('resTotal').textContent = `${result.total} / 500`;
+      document.getElementById('resAverage').textContent = `${result.average}%`;
+      document.getElementById('resGrade').textContent = result.assignedGrade;
+
+      const statusBadge = document.getElementById('resStatus');
+      statusBadge.textContent = result.status;
+
+      // Dynamic CSS styling based on Pass/Fail status
+      if (result.status === "PASSED") {
+        statusBadge.className = "badge badge-pass";
+      } else {
+        statusBadge.className = "badge badge-fail";
+      }
+
+      // Display the result card
+      document.getElementById('resultBox').classList.add('active');
+    });
+
+    // Reset button handler to hide the result box on form reset
+    document.getElementById('resetBtn').addEventListener('click', function() {
+      document.getElementById('resultBox').classList.remove('active');
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Fundamentals | Educational Institution Portal</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0284c7;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --code-bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .concept-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        .diagram {
+            background-color: #e0f2fe;
+            border: 1px dashed var(--secondary);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* URL Breakdown Grid */
+        .url-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            margin: 1rem 0;
+        }
+
+        .url-part {
+            padding: 0.5rem;
+            border-radius: 4px;
+            color: white;
+            text-align: center;
+        }
+
+        .protocol { background-color: #ef4444; }
+        .subdomain { background-color: #f59e0b; }
+        .domain { background-color: #10b981; }
+        .tld { background-color: #6366f1; }
+        .path { background-color: #8b5cf6; }
+
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+        }
+
+        /* Scripting Animated Demonstration */
+        .script-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .script-demo { grid-template-columns: 1fr; }
+        }
+
+        .code-box {
+            background-color: var(--code-bg);
+            color: #f8fafc;
+            border-radius: 6px;
+            padding: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .code-box h3 {
+            margin-top: 0;
+            color: #38bdf8;
+            font-size: 1rem;
+        }
+
+        pre {
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        /* Animation Keyframes */
+        .client-active {
+            animation: clientGlow 3s infinite ease-in-out;
+        }
+
+        .server-active {
+            animation: serverGlow 3s infinite ease-in-out;
+        }
+
+        @keyframes clientGlow {
+            0%, 100% { border: 2px solid transparent; }
+            50% { border: 2px solid #10b981; box-shadow: 0 0 10px #10b981; }
+        }
+
+        @keyframes serverGlow {
+            0%, 100% { border: 2px solid transparent; }
+            50% { border: 2px solid #ef4444; box-shadow: 0 0 10px #ef4444; }
+        }
+
+        .pulse-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+            margin-left: 5px;
+        }
+
+        .badge-client { background-color: #10b981; }
+        .badge-server { background-color: #ef4444; }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>World Wide Web Concepts</h1>
+        <p>A Foundational Guide for Institutional Web Development</p>
+    </header>
+
+    <main>
+        <!-- 1. Internet Overview -->
+        <section class="concept-card">
+            <h2>1. Internet Overview</h2>
+            <p>The <strong>Internet</strong> is a massive, globally interconnected network of computers and physical devices. It serves as the underlying physical infrastructure that allows devices across the world to communicate instantly using standardized protocols.</p>
+            <div class="diagram">
+                [ User Devices ] ↔ [ Routers / ISPs ] ↔ [ Global Fiber Optic Cables ] ↔ [ Data Centers ]
+            </div>
+            <p><em>Note:</em> The Internet is the network infrastructure itself, whereas the <strong>World Wide Web (WWW)</strong> is a service built <em>on top</em> of the Internet for accessing interlinked documents via browsers.</p>
+        </section>
+
+        <!-- 2. Fundamental Computer Network Concepts -->
+        <section class="concept-card">
+            <h2>2. Fundamental Computer Network Concepts</h2>
+            <p>A computer network allows connected devices to exchange data and share resources. Key concepts include:</p>
+            <ul>
+                <li><strong>IP Address (Internet Protocol):</strong> A unique numerical identifier assigned to every device connected to a network (e.g., <code>192.0.2.1</code> or IPv6 equivalent).</li>
+                <li><strong>Packets:</strong> Units of data into which larger communications are split before being transmitted across the network.</li>
+                <li><strong>Protocols:</strong> Standardized rules governing data exchange, such as <strong>HTTP/HTTPS</strong> (for web pages) and <strong>TCP/IP</strong> (for network transmission).</li>
+                <li><strong>Bandwidth & Latency:</strong> Bandwidth measures network data capacity, while latency measures the time delay for data travel.</li>
+            </ul>
+        </section>
+
+        <!-- 3. URL and Its Structure -->
+        <section class="concept-card">
+            <h2>3. URL and Its Structure</h2>
+            <p>A <strong>Uniform Resource Locator (URL)</strong> is the specific web address used to locate a unique resource (such as a web page or image) on the Internet.</p>
+            
+            <div class="url-box">
+                <div class="url-part protocol">https://</div>
+                <div class="url-part subdomain">www.</div>
+                <div class="url-part domain">institution</div>
+                <div class="url-part tld">.edu</div>
+                <div class="url-part path">/admissions</div>
+            </div>
+
+            <div class="legend">
+                <div><strong style="color:#ef4444;">Protocol:</strong> Sets security rules (HTTPS)</div>
+                <div><strong style="color:#f59e0b;">Subdomain:</strong> Specific subsection</div>
+                <div><strong style="color:#10b981;">Domain Name:</strong> Main site identifier</div>
+                <div><strong style="color:#6366f1;">TLD:</strong> Top-Level Domain extension</div>
+                <div><strong style="color:#8b5cf6;">Path:</strong> Specific file/directory location</div>
+            </div>
+        </section>
+
+        <!-- 4. Domain Name -->
+        <section class="concept-card">
+            <h2>4. Domain Name</h2>
+            <p>A <strong>Domain Name</strong> is a human-readable address (e.g., <code>institution.edu</code>) mapped directly to a numerical IP address (e.g., <code>192.0.2.45</code>).</p>
+            <p>Because IP addresses are difficult to memorize, the <strong>DNS (Domain Name System)</strong> acts as the Internet's phonebook, automatically translating human-typed domain names into machine-readable IP addresses.</p>
+        </section>
+
+        <!-- 5. Web Browsers and Web Servers -->
+        <section class="concept-card">
+            <h2>5. Web Browsers and Web Servers</h2>
+            <p>Web communications rely on a Client-Server model involving two primary roles:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Web Browser (Client)</th>
+                        <th>Web Server</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Software installed on user devices (e.g., Chrome, Firefox, Safari).</td>
+                        <td>High-performance computer hosting web files and application software.</td>
+                    </tr>
+                    <tr>
+                        <td>Sends user requests and renders returned HTML, CSS, and JS into visual pages.</td>
+                        <td>Listens for requests, processes logic, and sends requested resources back over HTTP.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 6. Working Principle of a Website -->
+        <section class="concept-card">
+            <h2>6. Working Principle of a Website</h2>
+            <p>When a user visits a site, the standard request-response loop executes in four main steps:</p>
+            <div class="diagram">
+                <strong>1. Request:</strong> User enters URL in Browser → 
+                <strong>2. DNS Lookup:</strong> Finds IP address → <br>
+                <strong>3. Processing:</strong> Server processes request & fetches data → 
+                <strong>4. Response:</strong> Server returns files for Browser rendering
+            </div>
+        </section>
+
+        <!-- 7. Scripting Differences with Animated Code -->
+        <section class="concept-card">
+            <h2>7. Client-Side vs. Server-Side Scripting</h2>
+            <p>Dynamic capabilities rely on scripts executing at different stages of the request loop:</p>
+            
+            <div class="script-demo">
+                <!-- Client-side Box -->
+                <div class="code-box client-active">
+                    <h3>Client-Side Scripting <span class="pulse-badge badge-client">Runs in Browser</span></h3>
+                    <p style="font-size: 0.85rem; color: #cbd5e1;">Executes directly on the visitor's device after page download. Used for immediate UI interactions.</p>
+                    <pre><code>// JavaScript (In Browser)
+document.querySelector('button')
+  .addEventListener('click', () => {
+    alert('Form validated instantly!');
+});</code></pre>
+                </div>
+
+                <!-- Server-side Box -->
+                <div class="code-box server-active">
+                    <h3>Server-Side Scripting <span class="pulse-badge badge-server">Runs on Server</span></h3>
+                    <p style="font-size: 0.85rem; color: #cbd5e1;">Executes on the server before sending the finalized page response. Used for databases & authentication.</p>
+                    <pre><code>// Node.js / PHP / Python
+app.get('/admissions', (req, res) => {
+    let studentData = DB.query();
+    res.render('page', { studentData });
+});</code></pre>
+                </div>
+            </div>
+
+            <table style="margin-top: 1.5rem;">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Client-Side</th>
+                        <th>Server-Side</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Execution Location</strong></td>
+                        <td>User's Web Browser</td>
+                        <td>Web Server</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Primary Purpose</strong></td>
+                        <td>Interactive UI, animations, client input validation</td>
+                        <td>Database queries, user auth, business logic</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Common Languages</strong></td>
+                        <td>JavaScript, HTML5, CSS3</td>
+                        <td>Python, PHP, Node.js, Java, C#</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Educational Institution Web Planning Initiative</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supermarket Automated Billing System</title>
+  <style>
+    /* CSS3 Variables & Reset */
+    :root {
+      --primary: #15803d;
+      --primary-hover: #166534;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --discount-bg: #dcfce7;
+      --discount-text: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 30px 15px;
+    }
+
+    .billing-card {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #047857);
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 5px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    form {
+      padding: 25px;
+    }
+
+    .product-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .product-row:last-of-type {
+      border-bottom: none;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.2);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button[type="submit"] {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    button[type="submit"]:hover {
+      background-color: var(--primary-hover);
+    }
+
+    button[type="reset"] {
+      background-color: #e2e8f0;
+      color: var(--text);
+    }
+
+    button[type="reset"]:hover {
+      background-color: #cbd5e1;
+    }
+
+    /* Bill Receipt Display Box */
+    .receipt-box {
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 8px;
+      background-color: #f1f5f9;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .receipt-box.active {
+      display: block;
+    }
+
+    .receipt-header {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .receipt-row.total {
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-top: 2px solid var(--border);
+      padding-top: 8px;
+      margin-top: 10px;
+      color: var(--text);
+    }
+
+    .discount-badge {
+      background-color: var(--discount-bg);
+      color: var(--discount-text);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .product-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="billing-card">
+    <header>
+      <h1>FreshMart Supermarket</h1>
+      <p>Automated Billing Counter</p>
+    </header>
+
+    <form id="billingForm">
+      <!-- Product 1 Input -->
+      <div class="product-row">
+        <div>
+          <label>Product 1 Name</label>
+          <input type="text" class="prod-name" value="Rice (5kg)" required>
+        </div>
+        <div>
+          <label>Qty</label>
+          <input type="number" class="prod-qty" min="1" value="2" required>
+        </div>
+        <div>
+          <label>Price (₹)</label>
+          <input type="number" class="prod-price" min="0" step="0.01" value="650" required>
+        </div>
+      </div>
+
+      <!-- Product 2 Input -->
+      <div class="product-row">
+        <div>
+          <label>Product 2 Name</label>
+          <input type="text" class="prod-name" value="Cooking Oil (2L)" required>
+        </div>
+        <div>
+          <label>Qty</label>
+          <input type="number" class="prod-qty" min="1" value="2" required>
+        </div>
+        <div>
+          <label>Price (₹)</label>
+          <input type="number" class="prod-price" min="0" step="0.01" value="380" required>
+        </div>
+      </div>
+
+      <!-- Product 3 Input -->
+      <div class="product-row">
+        <div>
+          <label>Product 3 Name</label>
+          <input type="text" class="prod-name" value="Dry Fruits Pack" required>
+        </div>
+        <div>
+          <label>Qty</label>
+          <input type="number" class="prod-qty" min="1" value="1" required>
+        </div>
+        <div>
+          <label>Price (₹)</label>
+          <input type="number" class="prod-price" min="0" step="0.01" value="450" required>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="reset" id="resetBtn">Clear Items</button>
+        <button type="submit">Generate Bill</button>
+      </div>
+
+      <!-- Generated Receipt Output -->
+      <div id="receiptBox" class="receipt-box">
+        <div class="receipt-header">Purchase Summary</div>
+        <div id="discountNotice" class="discount-badge" style="display: none;">
+          🎉 10% Discount Applied (Purchase exceeds ₹2,000)
+        </div>
+        <div class="receipt-row">
+          <span>Gross Subtotal:</span>
+          <strong id="subtotalAmount">₹0.00</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Discount Amount (10%):</span>
+          <strong id="discountAmount" style="color: var(--primary);">- ₹0.00</strong>
+        </div>
+        <div class="receipt-row total">
+          <span>Final Payable Amount:</span>
+          <span id="finalPayable">₹0.00</span>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- JavaScript Program -->
+  <script>
+    // 1. USER-DEFINED FUNCTION: Calculates total, discount, and final amount
+    function calculateSupermarketBill(products) {
+      // --- VARIABLES AND DATA TYPES ---
+      const DISCOUNT_THRESHOLD = 2000; // Number literal
+      const DISCOUNT_RATE = 0.10;      // 10% discount rate
+      let grossSubtotal = 0;           // Number data type
+      let discountAmount = 0;          // Number data type
+      let finalPayable = 0;            // Number data type
+      let isDiscountApplied = false;   // Boolean data type
+
+      // --- STATEMENTS (ITERATION / LOOP) & OPERATORS ---
+      for (let i = 0; i < products.length; i++) {
+        // Multiplication operator (*) & Arithmetic Assignment operator (+=)
+        let itemTotal = products[i].quantity * products[i].unitPrice;
+        grossSubtotal += itemTotal;
+      }
+
+      // --- STATEMENTS (SELECTION / IF-ELSE) & RELATIONAL OPERATORS ---
+      if (grossSubtotal > DISCOUNT_THRESHOLD) { // Comparison operator (>)
+        discountAmount = grossSubtotal * DISCOUNT_RATE;
+        isDiscountApplied = true;
+      } else {
+        discountAmount = 0;
+        isDiscountApplied = false;
+      }
+
+      // Subtraction operator (-)
+      finalPayable = grossSubtotal - discountAmount;
+
+      // Return calculated values in an Object Literal
+      return {
+        subtotal: grossSubtotal.toFixed(2),
+        discount: discountAmount.toFixed(2),
+        payable: finalPayable.toFixed(2),
+        hasDiscount: isDiscountApplied
+      };
+    }
+
+    // 2. DOM INTERACTION & EVENT HANDLING
+    document.getElementById('billingForm').addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevent page refresh
+
+      // Collect data from DOM inputs into Arrays
+      const names = document.querySelectorAll('.prod-name');
+      const quantities = document.querySelectorAll('.prod-qty');
+      const prices = document.querySelectorAll('.prod-price');
+
+      let productsList = [];
+
+      // Construct Array of Objects
+      for (let i = 0; i < 3; i++) {
+        productsList.push({
+          name: names[i].value,
+          quantity: Number(quantities[i].value), // Explicit type conversion
+          unitPrice: Number(prices[i].value)
+        });
+      }
+
+      // Invoke user-defined function
+      const billResult = calculateSupermarketBill(productsList);
+
+      // Render output to the user interface using Template Literals
+      document.getElementById('subtotalAmount').textContent = `₹${billResult.subtotal}`;
+      document.getElementById('discountAmount').textContent = `- ₹${billResult.discount}`;
+      document.getElementById('finalPayable').textContent = `₹${billResult.payable}`;
+
+      const discountNotice = document.getElementById('discountNotice');
+      if (billResult.hasDiscount) {
+        discountNotice.style.display = 'inline-block';
+      } else {
+        discountNotice.style.display = 'none';
+      }
+
+      // Display the receipt box
+      document.getElementById('receiptBox').classList.add('active');
+    });
+
+    // Reset button handler
+    document.getElementById('resetBtn').addEventListener('click', function() {
+      document.getElementById('receiptBox').classList.remove('active');
+    });
+  </script>
+
+</body>
+</html>
